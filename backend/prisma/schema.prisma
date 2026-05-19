@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id  String @id @default(uuid())
+  username  String
+  password  String
+}
+
+model Order {
+  id String @id @default(uuid)
+  userId
+  market
+  price
+  qty
+  type
+  side
+  filledQty
+  status
+  createdAt
+}
+
+model Fill {
+  id
+  qty
+  side
+  type
+  userId
+  price
+  asset
+  originalOrderId
+  createdAt
+}
+
+model Stock {
+  id
+  name
+  symbol
+}
